@@ -1,6 +1,6 @@
 # Contract
 
-Version 6, 2026-12-04.
+Version 7, 2026-12-04.
 
 This file defines what a valid library is. `./pb check` enforces it and exits non-zero on any violation. The checker reads the tables in sections 3 to 7 directly, so a rule changed here changes what is enforced, and a field listed here that the checker has no validator for fails the check.
 
@@ -139,6 +139,7 @@ Every event carries `eid`, `ts`, `event`, and `actor` (who wrote it: model and h
 - A `use` event may be written after the fact for a load that no use followed, by an agent that reads the local record and that session's transcript. It then carries a `note` that says so, and takes nothing from the transcript beyond the kind of task and what the entry changed.
 - `task` names the kind of work ("pytest fixtures for a FastAPI service"), never who it was for.
 - The log holds no email address, no home-directory path and no invisible characters. `./pb log` refuses to write an event that contains one, and the checker fails on one.
+- Since contract version 7 the log also holds nothing about the owner's personal life (job applications, cover letters, CVs, grades, salary, visas, medical matters, personal plans), refers to no one as "his" or "her", and holds none of the private terms the owner lists in `.cache/private-terms.txt`, a local file that never enters git. `./pb log` refuses such an event; the checker fails on one written after the change. The repository is public, so a line that is committed and pushed cannot be taken back.
 - On a `use` event, `id` may name a source skill as `<source>:<path>` when an agent read unreviewed source text.
 - `reviewer` is `owner` or `independent`. `verdict` is `pass` or `changes`.
 - `uses` lists the `eid`s of the `use` events a promotion rests on; `review` is the `eid` of the review.

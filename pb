@@ -24,6 +24,7 @@ OPTIONAL_EVENT_FIELDS = ("note", "candidate", "superseded-by")  # plus the flag 
 MIN_USES = 10          # README, "How this library is judged"
 VERSION_2 = "20261112T165155Z-fe16d0"   # the `decide` event that starts version 2; uses after it count for it
 JUDGED = "2026-12-25"
+PERSONAL_SINCE = "2026-12-03T18:30:00Z"  # contract version 7; earlier log lines were written under the narrower rule
 SKILL_FOLDER = "~/.claude/skills"
 STALE_DAYS = 180       # check --stale
 MIN_COVERAGE = 0.5     # share of a query's weight an entry must match to be shown
@@ -536,12 +537,32 @@ def scan(text):
     return problems, found
 
 
-def log_text_problems(ev):
-    """What must not be in the log (CONTRACT.md section 5): the log may be published one day."""
+PERSONAL = re.compile(r"\b(?:job applications?|cover letters?|CVs?|salary|salaries|visas?|grades?|"
+                      r"transcript of records|medical|diagnos\w*|security plans?|his|her|hers|himself|herself)\b",
+                      re.IGNORECASE)
+
+
+def private_terms():
+    """The owner's private terms, one per line, from a local file that never enters git."""
+    try:
+        with open(P(".cache", "private-terms.txt"), encoding="utf-8") as f:
+            return [t.strip() for t in f if t.strip() and not t.startswith("#")]
+    except OSError:
+        return []
+
+
+def log_text_problems(ev, strict=True):
+    """What must not be in the log (CONTRACT.md section 5): the log is published.
+    `strict` adds the personal-context and private-term rules of contract version 7."""
     text = " ".join(str(v) for v in ev.values())
     out = ["invisible or control characters"] if INVISIBLE.search(text) else []
-    return out + [label for label, rx in TRIPWIRES
-                  if label in ("email address", "home-directory path") and rx.search(text)]
+    out += [label for label, rx in TRIPWIRES
+            if label in ("email address", "home-directory path") and rx.search(text)]
+    if strict:
+        out += [f"personal context (\"{m}\")" for m in sorted({m.lower() for m in PERSONAL.findall(text)})]
+        out += [f"a private term (\"{t}\")" for t in private_terms()
+                if re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", text, re.IGNORECASE)]
+    return out
 
 
 def v_name(v, e, cx):
@@ -736,7 +757,7 @@ def check_log(cx, err):
             err(f"log line {n}: not a JSON object")
             continue
         where = f"log line {n} ({ev.get('event', '?')})"
-        for problem in log_text_problems(ev):
+        for problem in log_text_problems(ev, strict=str(ev.get("ts", "")) >= PERSONAL_SINCE):
             err(f"{where}: {problem} in the log text")
         need = ["eid", "ts", "event", "actor"] + c["events"].get(ev.get("event"), [])
         if ev.get("event") not in c["events"]:
@@ -1007,7 +1028,8 @@ def cmd_log(a):
     problems = log_text_problems(ev)
     if problems:
         die("not logged: the text holds " + ", ".join(problems)
-            + ". Describe the task by kind, without names, addresses or paths.")
+            + ". Describe the task by kind, without names, addresses, paths or anything about the owner's"
+            " personal life (applications, grades, plans), and about no one as \"his\" or \"her\".")
     os.makedirs(P("log"), exist_ok=True)
     with open(P("log", "events.jsonl"), "a", encoding="utf-8") as f:
         f.write(json.dumps(ev, ensure_ascii=False) + "\n")

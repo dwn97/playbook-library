@@ -449,6 +449,34 @@ class Checker(unittest.TestCase):
         pb(self.root, "build")
         self.fails("email address in the log text")
 
+    def test_log_refuses_personal_context_and_private_terms(self):
+        for task, problem in [("one-page cover letter PDF", 'personal context ("cover letter")'),
+                              ("assess a tool for his plan", 'personal context ("his")')]:
+            r = pb(self.root, "log", "miss", "--query", "q", "--task", task)
+            self.assertNotEqual(r.returncode, 0, task)
+            self.assertIn(problem, r.stderr)
+        os.makedirs(self.path(".cache"), exist_ok=True)
+        with open(self.path(".cache", "private-terms.txt"), "w", encoding="utf-8") as f:
+            f.write("# comment line\nProject Falcon\nXQZ\n")
+        r = pb(self.root, "log", "miss", "--query", "q", "--task", "browser check for project falcon")
+        self.assertIn('a private term ("Project Falcon")', r.stderr)
+        r = pb(self.root, "log", "miss", "--query", "q", "--task", "upgrade a swapped render in AXQZB")
+        self.assertEqual(r.returncode, 0, r.stderr)          # whole words only; "upgrade" is not "grade"
+        shutil.rmtree(self.path(".cache"))
+        pb(self.root, "build")
+        self.clean()
+
+    def test_checker_applies_the_personal_rule_only_to_new_lines(self):
+        old = ('{"eid": "x-1", "ts": "2026-11-20T00:00:00Z", "event": "miss", "actor": "test", '
+               '"query": "q", "task": "cover letter PDF"}\n')
+        self.append(self.path("log", "events.jsonl"), old)
+        pb(self.root, "build")
+        self.clean()
+        new = old.replace("x-1", "x-2").replace("2026-11-20", "2026-12-05")
+        self.append(self.path("log", "events.jsonl"), new)
+        pb(self.root, "build")
+        self.fails('personal context ("cover letter") in the log text')
+
     def test_lookups_are_recorded_locally_and_shown_in_stats(self):
         record = self.path(".cache", "lookups.jsonl")
         pb(self.root, "find", "write a sonnet")
