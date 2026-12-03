@@ -34,5 +34,9 @@ For any agent about to start a task.
 
    - `--outcome` is `helped`, `partly` or `no`. If you cannot name what the entry changed, it is `no`.
    - Add `--confirmed` only when the user gave the verdict in their own words.
+   - Then tell the user in one sentence which entry you used and what it changed, and ask "h, p or n?" (helped, partly, no). If they answer, record their verdict with the id the command printed:
+
+         ./pb log confirm --use <printed id> --outcome <helped, partly or no>
+
    - If the entry was wrong or out of date, say what was wrong with `--note "<what>"`. Do not fix the entry in the middle of a task unless the user asks.
    - `--task` names the kind of work. No names of people, clients or private projects.

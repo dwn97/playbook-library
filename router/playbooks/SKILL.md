@@ -16,5 +16,7 @@ A library of short procedures lives at `~/Projects/playbook-library/`. Its `READ
 6. After the task, record the outcome:
    `~/Projects/playbook-library/pb log use <id> --task "<kind of task>" --outcome helped --changed "<what it made you do differently>"`
    The outcome is `helped`, `partly` or `no`. If you cannot name what the entry changed, it is `no`.
+   Then tell the user in one sentence which entry you used and what it changed, and ask "h, p or n?" (helped, partly, no). If they answer, record it with the id the command printed:
+   `~/Projects/playbook-library/pb log confirm --use <printed id> --outcome <helped, partly or no>`
 
 Describe tasks by kind in the log, without names or private details. Do not change anything else under `~/Projects/playbook-library/` unless the user asks for library maintenance; then follow the files in `operations/` there. An installed entry is live in every session, so changing one needs the user's yes.

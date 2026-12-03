@@ -1,5 +1,5 @@
 {
-  "contract": 5,
+  "contract": 6,
   "entries": [
     {
       "approval": [
@@ -11,7 +11,7 @@
         "search-that-proves-it-ran"
       ],
       "description": "Use when asked whether a popular GitHub repository, skill pack or tool is worth adopting, before cloning or installing anything.",
-      "hash": "6a5c3d2c6a0e928687de2329152185eea2a91f5591c7575dabe4d62d74d5d7a7",
+      "hash": "83821983a79df3032a73ca278cdd3dda995ac271ac6b146e6b4f556aec34609d",
       "id": "assess-hyped-repo",
       "name": "assess-hyped-repo",
       "origin": "own",
@@ -19,7 +19,7 @@
       "skill": "yes",
       "status": "candidate",
       "topic": "research",
-      "updated": "2026-11-13",
+      "updated": "2026-12-04",
       "verified": "2026-10-13"
     },
     {
@@ -30,7 +30,7 @@
       "created": "2026-10-13",
       "depends": [],
       "description": "Use when one operation moves, deletes or rewrites files in several git repositories or many directories at once.",
-      "hash": "006784021ed20fd23b30dcd837fc48750dd654fff98b809de48cf1ccc1ef58c8",
+      "hash": "b170d403a39d931153d24f7d7a1f40b9c8d88bf0eb4f5c28c5d5d21b595ac526",
       "id": "bulk-change-across-repos",
       "name": "bulk-change-across-repos",
       "origin": "own",
@@ -38,7 +38,7 @@
       "skill": "yes",
       "status": "candidate",
       "topic": "git",
-      "updated": "2026-11-13",
+      "updated": "2026-12-04",
       "verified": "2026-10-13"
     },
     {
@@ -70,7 +70,7 @@
       "created": "2026-10-24",
       "depends": [],
       "description": "Use when checking a web app or page in a real browser before calling UI work done. Covers what to check, and how to drive headless Chrome when the project has no browser tooling.",
-      "hash": "0fc823ab97bb2fe7019b2df967cb8a2d0d2f5d32b865b62fa4dcd826e5cead8b",
+      "hash": "455bbe9064846cab2abfb3932e0185e7fd94b14d8b2e38da1e1d5945c627f4cd",
       "id": "drive-web-app-in-headless-chrome",
       "name": "drive-web-app-in-headless-chrome",
       "origin": "own",
@@ -78,7 +78,7 @@
       "skill": "yes",
       "status": "candidate",
       "topic": "testing",
-      "updated": "2026-11-13",
+      "updated": "2026-12-04",
       "verified": "2026-11-13"
     },
     {
@@ -87,7 +87,7 @@
       "created": "2026-10-13",
       "depends": [],
       "description": "Use when turning lecture slides or a slide-deck PDF into notes, a summary or study material.",
-      "hash": "c4941f46468a9af1f3c7b92841028b1e257cde313140f8fc843a4dc5cc486570",
+      "hash": "7972b4c19bfc55250d6a75964df58fc645b034078219c0cf978e306480b8221e",
       "id": "ingest-slide-deck",
       "name": "ingest-slide-deck",
       "origin": "own",
@@ -95,7 +95,7 @@
       "skill": "yes",
       "status": "candidate",
       "topic": "documents",
-      "updated": "2026-11-13",
+      "updated": "2026-12-04",
       "verified": "2026-10-13"
     },
     {
@@ -165,7 +165,7 @@
       "created": "2026-10-13",
       "depends": [],
       "description": "Use when a search, grep or count over files or logs returns nothing or a surprising number and a conclusion will rest on it.",
-      "hash": "9c510691d38c7741373c134f882ca02abb8cffe745d7e4d086d4a210b817a307",
+      "hash": "40d68179ea8b7a51a82aebb3c58fa440f2334c15c2879ccb22031bae53741dc0",
       "id": "search-that-proves-it-ran",
       "name": "search-that-proves-it-ran",
       "origin": "own",
@@ -173,7 +173,7 @@
       "skill": "yes",
       "status": "candidate",
       "topic": "verification",
-      "updated": "2026-11-13",
+      "updated": "2026-12-04",
       "verified": "2026-10-13"
     },
     {
@@ -181,7 +181,7 @@
       "created": "2026-10-13",
       "depends": [],
       "description": "Use when adding a feature or fixing a bug test-first, so that a test is seen failing for the intended reason before any production code changes.",
-      "hash": "f0c9ccb0ad2c515b67c480e068f4cc77f29ed68c70fb6e92d56ff3d1d82e56ce",
+      "hash": "f74de457cb7e5c8924d0d28d4f8e098c2a00178210c347af08ffdc1a4173d7a3",
       "id": "tdd-workflow",
       "license": "MIT",
       "name": "tdd-workflow",
@@ -193,7 +193,7 @@
       "skill": "yes",
       "status": "candidate",
       "topic": "testing",
-      "updated": "2026-11-13",
+      "updated": "2026-12-04",
       "verified": "2026-10-13"
     },
     {
@@ -217,7 +217,7 @@
       "created": "2026-10-13",
       "depends": [],
       "description": "Use when you produced or changed a PDF, slide deck, Word file or other rendered document and are about to say it is done.",
-      "hash": "9fb2f937a05326cd0a2d3966f7cf49b75361d5881e77ec56788bfaa3c7a03f34",
+      "hash": "ba710ce870dde354baf829409fc9a9ca630b27152fab2d5ba907275192dc77ce",
       "id": "verify-rendered-document",
       "name": "verify-rendered-document",
       "origin": "own",
@@ -225,7 +225,7 @@
       "skill": "yes",
       "status": "candidate",
       "topic": "documents",
-      "updated": "2026-11-13",
+      "updated": "2026-12-04",
       "verified": "2026-10-13"
     },
     {

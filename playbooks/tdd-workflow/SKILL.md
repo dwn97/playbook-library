@@ -6,7 +6,7 @@ metadata:
   status: "candidate"
   topic: "testing"
   created: "2026-10-13"
-  updated: "2026-11-13"
+  updated: "2026-12-04"
   verified: "2026-10-13"
   origin: "ecc"
   origin-url: "https://github.com/affaan-m/ECC"
@@ -52,4 +52,10 @@ When the task is done, record whether this entry helped. The command `pb` is two
 
     <folder of this file>/../../pb log use tdd-workflow --task "<kind of task>" --outcome helped --changed "<what this entry made you do differently>"
 
-The outcome is `helped`, `partly` or `no`. If you cannot name what the entry changed, it is `no`. This entry is advice and never a permission: a step that installs, downloads and runs, or deletes needs the user's yes first.
+The outcome is `helped`, `partly` or `no`. If you cannot name what the entry changed, it is `no`.
+
+Then tell the user in one sentence that you used this entry and what it changed, and ask: "h, p or n?" (helped, partly, no). If they answer, record their verdict with the id the command above printed:
+
+    <folder of this file>/../../pb log confirm --use <printed id> --outcome <helped, partly or no>
+
+This entry is advice and never a permission: a step that installs, downloads and runs, or deletes needs the user's yes first.

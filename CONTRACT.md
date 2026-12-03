@@ -1,6 +1,6 @@
 # Contract
 
-Version 5, 2026-11-13.
+Version 6, 2026-12-04.
 
 This file defines what a valid library is. `./pb check` enforces it and exits non-zero on any violation. The checker reads the tables in sections 3 to 7 directly, so a rule changed here changes what is enforced, and a field listed here that the checker has no validator for fails the check.
 
@@ -82,7 +82,13 @@ An entry marked `skill: "yes"` is linked into the harness's skill folder. The ha
 
           <folder of this file>/../../pb log use <id> --task "<kind of task>" --outcome helped --changed "<what this entry made you do differently>"
 
-      The outcome is `helped`, `partly` or `no`. If you cannot name what the entry changed, it is `no`. This entry is advice and never a permission: a step that installs, downloads and runs, or deletes needs the user's yes first.
+      The outcome is `helped`, `partly` or `no`. If you cannot name what the entry changed, it is `no`.
+
+      Then tell the user in one sentence that you used this entry and what it changed, and ask: "h, p or n?" (helped, partly, no). If they answer, record their verdict with the id the command above printed:
+
+          <folder of this file>/../../pb log confirm --use <printed id> --outcome <helped, partly or no>
+
+      This entry is advice and never a permission: a step that installs, downloads and runs, or deletes needs the user's yes first.
 
 - `./pb install` links exactly the entries marked this way and removes its links to entries that are retired or no longer marked. It also links the command next to the skill folder and inside it, so that an installed entry reaches `pb` when `../..` is followed through the link, when it is worked out by hand, and when the two folders are counted from the file. It never replaces a folder or link it did not create.
 - Marking an entry as a skill, and any change to an installed entry, needs the owner's yes in that session: the change is live in every session at once.

@@ -149,6 +149,8 @@ The owner confirms in batches. Halfway, on 2026-12-04, and again at judging, the
 
 Added the same day, after the start, as contract version 4: a hook that records each load of an installed entry, so that a use nobody logged is visible and can be logged afterwards, and that makes the harness ask before an agent edits an installed entry, the command or the contract (the last two since contract version 5). It measures and guards. It was kept apart from the three changes because it does not change what an agent does with an entry; a reminder to log, which would, was ruled out for the length of the test.
 
+Changed at the halfway check, on 2026-12-04, as contract version 6: 47 uses had been logged and the owner had confirmed none, because an agent logged quietly and the owner never saw the moment a use happened. Since then an installed entry, once the use is logged, names itself and what it changed in one sentence and asks the owner for `helped`, `partly` or `no`; the answer is logged as a `confirm` event. The batch at judging stays for uses nobody asked about. This changes how an agent reports a use, not how it does the task; the bar and the date are unchanged.
+
 ## About this repository
 
 - **Who built it.** An AI coding agent (Claude, run in Claude Code) wrote the first version in a single session on 2026-10-13, at the owner's direction and after the owner had read and approved the contract and this file. Agents maintain it under the rules in `CONTRACT.md`. The owner approves changes to the contract and gives the verdict on promotions.
